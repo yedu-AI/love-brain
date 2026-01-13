@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026 恋爱脑含量危急检测</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ================== CSS 样式区域 ================== */
+        :root {
+            --neon-pink: #ff00ff;
+            --neon-blue: #00ffff;
+            --bg-dark: #0a0a0a;
+            --text-white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1a001a 100%);
+            color: var(--text-white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 故障风标题 */
+        .glitch-title {
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-top: 3rem;
+            color: var(--text-white);
+            text-shadow: 2px 2px 0px rgba(255, 0, 255, 0.7), -2px -2px 0px rgba(0, 255, 255, 0.7);
+            letter-spacing: 2px;
+        }
+
+        /* 通用容器 */
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 2rem;
+            flex: 1;
+        }
+
+        /* 按钮样式 */
+        .cyber-button {
+            display: block;
+            width: 80%;
+            margin: 2rem auto;
+            padding: 15px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-white);
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            border-radius: 50px;
+            box-shadow: 0 0 10px var(--neon-pink);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cyber-button:active {
+            background: var(--neon-pink);
+            transform: scale(0.98);
+        }
+
+        /* 页面切换逻辑 */
+        .page {
+            display: none; /* 默认隐藏所有页面 */
+            animation: fadeIn 0.5s;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 答题页样式 */
+        .progress-bar-box {
+            width: 100%;
+            height: 10px;
+            background: #333;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--neon-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .question-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .option-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .option-item:active {
+            background: rgba(255, 0, 255, 0.3);
+            border-color: var(--neon-pink);
+        }
+
+        /* 结果页样式 */
+        .result-box {
+            text-align: center;
+            background: var(--glass-bg);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--neon-blue);
+        }
+        .result-rank {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--neon-pink);
+            margin: 20px 0;
+            text-shadow: 0 0 10px var(--neon-pink);
+        }
+        .result-desc {
+            font-size: 0.9rem;
+            color: #ddd;
+            text-align: left;
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: var(--neon-blue);
+            color: #000;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-landing" class="container page active">
+        <div class="glitch-title">⚠️ 警告 ⚠️<br>恋爱脑含量检测</div>
+        <div style="text-align: center; margin: 40px 0;">
+            <div style="font-size: 4rem;">🫀</div>
+            <p style="color: #ccc; margin-top: 20px;">AI 正在接入你的大脑皮层...</p>
+            <p style="color: #888; font-size: 0.8rem;">已有 23,492 人含泪确诊</p>
+        </div>
+        <button class="cyber-button" onclick="startTest()">立即开始扫描</button>
+    </div>
+
+    <div id="page-question" class="container page">
+        <div class="progress-bar-box">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div class="question-card">
+            <div id="question-text" class="question-text">题目加载中...</div>
+            <div id="options-box">
+                </div>
+        </div>
+    </div>
+
+    <div id="page-loading" class="container page" style="text-align: center; padding-top: 100px;">
+        <div style="font-size: 3rem; animation: spin 2s infinite;">☢️</div>
+        <h2 style="color: var(--neon-blue);">正在分析神经元...</h2>
+        <p>生成诊断报告中 99%...</p>
+    </div>
+
+    <div id="page-result" class="container page">
+        <div class="result-box">
+            <p style="color: #888;">检测对象：匿名用户 No.9527</p>
+            <div class="tags" id="result-tags">
+                </div>
+            <div class="result-rank" id="result-title"></div>
+            
+            <div class="result-desc" id="result-text">
+                </div>
+
+            <div style="border-top: 1px dashed #555; margin-top: 20px; padding-top: 10px;">
+                <p style="color: var(--neon-pink); font-weight: bold;">专属建议：</p>
+                <p id="result-advice" style="font-size: 0.9rem;"></p>
+            </div>
+        </div>
+        
+        <button class="cyber-button" style="margin-top: 20px; border-color: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue);" onclick="alert('请手动截图分享给你的朋友')">保存诊断报告</button>
+        <div style="text-align: center; color: #666; font-size: 0.8rem; margin-top: 10px;">长按截图分享，救救闺蜜</div>
+    </div>
+
+    <script>
+        /* ================== JS 逻辑区域 ================== */
+        
+        // 1. 题库数据 (这里只放了5道示例，你需要把之前生成的20道全放进去)
+        const questions = [
+  {
+    "id": 1,
+    "question": "Crush/对象 超过 4 小时没回消息，你的状态是？",
+    "options": [
+      {"label": "A", "text": "每隔 5 分钟看一眼手机，开始胡思乱想他是不是出事了或讨厌我了。", "score": 5},
+      {"label": "B", "text": "有点在意，发个表情包试探一下，不回就算了。", "score": 2},
+      {"label": "C", "text": "完全没发现，忙完工作才看到对话框还停留在上一句。", "score": 0}
+    ]
+  },
+  {
+    "id": 2,
+    "question": "刚在一起一周，他随口提了一句“以后想去大理生活”，你会？",
+    "options": [
+      {"label": "A", "text": "立刻开始搜大理的房价、工作机会，甚至想好了婚纱照要在洱海拍。", "score": 5},
+      {"label": "B", "text": "听听就好，顺着话题聊聊旅游。", "score": 2},
+      {"label": "C", "text": "心里翻白眼：大哥你先把这顿饭钱结了吧，画什么饼。", "score": 0}
+    ]
+  },
+  {
+    "id": 3,
+    "question": "发现他和前女友列表还没删，你的反应？",
+    "options": [
+      {"label": "A", "text": "半夜偷偷视奸前女友微博视奸到凌晨3点，陷入自卑和焦虑。", "score": 5},
+      {"label": "B", "text": "直接问他为什么不删，要求当面删除。", "score": 2},
+      {"label": "C", "text": "无所谓，谁还没有个前任，只要不聊骚就行。", "score": 0}
+    ]
+  },
+  {
+    "id": 4,
+    "question": "朋友聚会和约会时间冲突了，你会？",
+    "options": [
+      {"label": "A", "text": "毫不犹豫鸽了朋友，毕竟见他是头等大事。", "score": 5},
+      {"label": "B", "text": "看哪边先约的，或者看朋友局重不重要。", "score": 2},
+      {"label": "C", "text": "肯定去朋友局，男人随时能见，社交圈不能丢。", "score": 0}
+    ]
+  },
+  {
+    "id": 5,
+    "question": "身上只剩 500 块钱，但他过生日看中了一个 400 块的礼物，你买吗？",
+    "options": [
+      {"label": "A", "text": "买！再借钱带他吃顿好的，苦了自己不能苦了宝贝。", "score": 5},
+      {"label": "B", "text": "买个 200 块的，剩下留给自己吃饭。", "score": 2},
+      {"label": "C", "text": "直接说最近手头紧，送个手工卡片或者不送。", "score": 0}
+    ]
+  },
+  {
+    "id": 6,
+    "question": "他在朋友圈发了一首伤感的情歌，你会觉得？",
+    "options": [
+      {"label": "A", "text": "天哪，是不是我昨天那句话说重了？他在暗示我？", "score": 5},
+      {"label": "B", "text": "问问他怎么了，是不是心情不好。", "score": 2},
+      {"label": "C", "text": "这男的真矫情，切。", "score": 0}
+    ]
+  },
+  {
+    "id": 7,
+    "question": "吵架时他冷暴力离家出走，你会？",
+    "options": [
+      {"label": "A", "text": "疯狂打电话发小作文，求他回来把话说清楚。", "score": 5},
+      {"label": "B", "text": "给双方冷静期，等他自己回来。", "score": 2},
+      {"label": "C", "text": "直接换锁，或者自己出去High，看谁比谁狠。", "score": 0}
+    ]
+  },
+  {
+    "id": 8,
+    "question": "如果你发现他的手机密码改了，没告诉你，你会？",
+    "options": [
+      {"label": "A", "text": "脑补一出出轨大戏，整个人崩溃大哭。", "score": 5},
+      {"label": "B", "text": "撒娇让他把新密码告诉你。", "score": 2},
+      {"label": "C", "text": "改了就改了呗，反正我也不看。", "score": 0}
+    ]
+  },
+  {
+    "id": 9,
+    "question": "为了去他的城市见面，需要坐 5 小时硬座，你去吗？",
+    "options": [
+      {"label": "A", "text": "去！站票我也去，路途越辛苦越证明这是真爱。", "score": 5},
+      {"label": "B", "text": "让他报销路费或者买高铁票再去。", "score": 2},
+      {"label": "C", "text": "不去，让他滚过来找我。", "score": 0}
+    ]
+  },
+  {
+    "id": 10,
+    "question": "他工作不顺心把你当出气筒吼了你，你心里的想法是？",
+    "options": [
+      {"label": "A", "text": "他压力太大了，我要更体贴一点包容他。", "score": 5},
+      {"label": "B", "text": "觉得委屈，但忍一下等他气消了再沟通。", "score": 2},
+      {"label": "C", "text": "直接怼回去：“这种窝囊气去公司撒，别惹老娘！”", "score": 0}
+    ]
+  },
+  {
+    "id": 11,
+    "question": "当你遇到一个很优秀的异性，你的第一反应是？",
+    "options": [
+      {"label": "A", "text": "如果不认识现在这个对象，我肯定追他（但还是死守现在的）。", "score": 5},
+      {"label": "B", "text": "多看两眼，欣赏一下。", "score": 2},
+      {"label": "C", "text": "这种优质资源先加个微信，做个备选不过分吧？", "score": 0}
+    ]
+  },
+  {
+    "id": 12,
+    "question": "周围所有朋友都说这个男的不靠谱，渣男相明显，你会？",
+    "options": [
+      {"label": "A", "text": "“你们都不懂他，只有我能看到他脆弱真实的一面。”（救风尘心态）", "score": 5},
+      {"label": "B", "text": "心里打鼓，开始默默观察。", "score": 2},
+      {"label": "C", "text": "立马下头，连夜跑路，群众的眼睛是雪亮的。", "score": 0}
+    ]
+  },
+  {
+    "id": 13,
+    "question": "半夜想吃夜宵，但他睡了，你会叫醒他吗？",
+    "options": [
+      {"label": "A", "text": "舍不得，自己饿着或者悄悄点外卖。", "score": 5},
+      {"label": "B", "text": "把他推醒问一句“我饿了”，看他反应。", "score": 2},
+      {"label": "C", "text": "直接摇醒：“起来给我煮面/点外卖！快点！”", "score": 0}
+    ]
+  },
+  {
+    "id": 14,
+    "question": "他在打游戏，你发消息说如果你不回我就分手，他没理，你？",
+    "options": [
+      {"label": "A", "text": "自己找台阶下：“算了，他在忙，我不能作。”", "score": 5},
+      {"label": "B", "text": "生气，等他打完游戏大吵一架。", "score": 2},
+      {"label": "C", "text": "直接拉黑，说到做到。", "score": 0}
+    ]
+  },
+  {
+    "id": 15,
+    "question": "对于“AA制”这件事，你的看法是？",
+    "options": [
+      {"label": "A", "text": "如果是他提出来的，我会很难过，但我会为了维护自尊抢着买单。", "score": 5},
+      {"label": "B", "text": "可以轮流请客，算得太清没意思。", "score": 2},
+      {"label": "C", "text": "可以AA，那晚上X生活能不能也按次收费？", "score": 0}
+    ]
+  },
+  {
+    "id": 16,
+    "question": "如果你现在的工作发展很好，但他要去另一个城市发展，让你陪读？",
+    "options": [
+      {"label": "A", "text": "辞职！工作随时能找，真爱错过了就没有了。", "score": 5},
+      {"label": "B", "text": "纠结很久，试图找折中方案。", "score": 2},
+      {"label": "C", "text": "慢走不送，异地恋或者分手，绝不牺牲事业。", "score": 0}
+    ]
+  },
+  {
+    "id": 17,
+    "question": "他送了你一个很丑的礼物，你会？",
+    "options": [
+      {"label": "A", "text": "虽然不喜欢，但感动得发朋友圈炫耀他对我的心意。", "score": 5},
+      {"label": "B", "text": "收下，委婉告诉他下次别买这种。", "score": 2},
+      {"label": "C", "text": "直接嫌弃：“这什么审美？退了吧折现给我。”", "score": 0}
+    ]
+  },
+  {
+    "id": 18,
+    "question": "你认为“爱”的最高境界是？",
+    "options": [
+      {"label": "A", "text": "牺牲。为了对方可以改变自己的一切。", "score": 5},
+      {"label": "B", "text": "陪伴。两个人平平淡淡过日子。", "score": 2},
+      {"label": "C", "text": "双赢。两个人在一起比一个人过得更好，否则不如单身。", "score": 0}
+    ]
+  },
+  {
+    "id": 19,
+    "question": "假如分手了，你会？",
+    "options": [
+      {"label": "A", "text": "感觉天塌了，行尸走肉，甚至想轻生。", "score": 5},
+      {"label": "B", "text": "难过一阵子，找朋友倾诉。", "score": 2},
+      {"label": "C", "text": "该吃吃该喝喝，下一个更乖。", "score": 0}
+    ]
+  },
+  {
+    "id": 20,
+    "question": "最后，现在的你觉得自己是恋爱脑吗？",
+    "options": [
+      {"label": "A", "text": "我是，但我改不掉，我就是很爱他。", "score": 5},
+      {"label": "B", "text": "偶尔是，大部分时间还算清醒。", "score": 2},
+      {"label": "C", "text": "恋爱脑？那是智力未开化的表现。", "score": 0}
+    ]
+  }
+];
+
+        // 2. 状态变量
+        let currentQuestionIndex = 0;
+        let totalScore = 0;
+
+        // 3. 页面切换函数
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // 4. 开始测试
+        function startTest() {
+            currentQuestionIndex = 0;
+            totalScore = 0;
+            showPage('page-question');
+            renderQuestion();
+        }
+
+        // 5. 渲染题目
+        function renderQuestion() {
+            const q = questions[currentQuestionIndex];
+            
+            // 更新进度条
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+
+            // 更新文本
+            document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
+            
+            // 生成选项
+            const optionsBox = document.getElementById('options-box');
+            optionsBox.innerHTML = ''; // 清空旧选项
+            
+            q.options.forEach(opt => {
+                const btn = document.createElement('div');
+                btn.className = 'option-item';
+                btn.innerText = opt.text;
+                btn.onclick = () => handleAnswer(opt.score);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        // 6. 处理答题
+        function handleAnswer(score) {
+            totalScore += score;
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                // 还有下一题
+                currentQuestionIndex++;
+                // 稍微延时一点，制造丝滑感
+                setTimeout(renderQuestion, 200);
+            } else {
+                // 答完了，去计算结果
+                showPage('page-loading');
+                setTimeout(showResult, 2000); // 假装加载2秒
+            }
+        }
+
+        // 7. 展示结果 (核心算法)
+        function showResult() {
+            // 这里为了演示简单，把分数归一化处理 (假设只有3题，满分15分)
+            // 实际使用时，请根据题目数量调整分段逻辑
+            // 比如 20题满分100分
+            
+            // 简单计算百分比
+            const maxScore = questions.length * 5;
+            const ratio = totalScore / maxScore; 
+
+            let level = {};
+            
+            if (ratio <= 0.25) {
+                level = {
+                    title: "水泥封心·绝情师太",
+                    tags: ["#人间清醒", "#莫挨老子", "#搞钱机器"],
+                    desc: "恭喜你，你的心脏可能是不锈钢做的。在你的世界里，男人只是生活的调剂品。你拥有极强的防御机制，任何试图画饼的行为，在你眼里都像看猴戏。",
+                    advice: "保持住！这年头动情的人在哭，搞钱的人在笑。"
+                };
+            } else if (ratio <= 0.55) {
+                level = {
+                    title: "半糖主义者",
+                    tags: ["#间歇性清醒", "#持续性观望"],
+                    desc: "你的脑子还在，但偶尔会离家出走。大部分时间你能权衡利弊，但深夜EMO时也会短暂降智。",
+                    advice: "只要不涉及金钱往来，你的恋爱脑就还在可控范围内。"
+                };
+            } else if (ratio <= 0.8) {
+                level = {
+                    title: "重症·挖野菜选手",
+                    tags: ["#自我感动", "#苦情剧女主"],
+                    desc: "你的恋爱脑含量超标！对方给你一颗糖，你能脑补出一场婚礼。你总觉得只要付出够多就能感化浪子。",
+                    advice: "停止视奸他的社交软件，现在！立刻！"
+                };
+            } else {
+                level = {
+                    title: "王宝钏传承人",
+                    tags: ["#恋爱脑晚期", "#智商洼地"],
+                    desc: "警告！你的大脑皮层已被恋爱激素腐蚀。你不是在谈恋爱，是在供养祖宗。十八年的野菜都不够你挖的。",
+                    advice: "没救了，下载国家反诈中心APP是你最后的防线。"
+                };
+            }
+
+            // 渲染结果页
+            document.getElementById('result-title').innerText = level.title;
+            document.getElementById('result-text').innerText = level.desc;
+            document.getElementById('result-advice').innerText = level.advice;
+            
+            const tagsBox = document.getElementById('result-tags');
+            tagsBox.innerHTML = '';
+            level.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'tag';
+                span.innerText = tag;
+                tagsBox.appendChild(span);
+            });
+
+            showPage('page-result');
+        }
+    </script>
+</body>
+</html>
